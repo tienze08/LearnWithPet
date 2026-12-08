@@ -12,7 +12,8 @@ public final class ListeningResponses {
 
     /** {@code attempts}, {@code lastAccuracy} and {@code bestAccuracy} count full runs only. */
     public record LessonProgress(String lessonId, String level, int attempts, Double lastAccuracy, Double bestAccuracy,
-                                 int replays, int durationSeconds, Instant lastCompletedAt, List<String> mistakes) {}
+                                 int replays, int durationSeconds, Instant lastCompletedAt, List<String> mistakes,
+                                 List<String> correct) {}
 
     /** A word or grammar id the learner often misses by ear. Says nothing about mastery of it elsewhere. */
     public record WeakRef(String ref, int wrong, int total) {}

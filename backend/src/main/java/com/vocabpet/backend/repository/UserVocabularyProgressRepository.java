@@ -30,6 +30,10 @@ public interface UserVocabularyProgressRepository
                         @org.springframework.data.repository.query.Param("userId") Long userId,
                         @org.springframework.data.repository.query.Param("now") LocalDateTime now);
 
+        List<UserVocabularyProgress> findByUserIdAndVocabularyIdIn(
+                        Long userId,
+                        java.util.Collection<Long> vocabularyIds);
+
         // Unified record: canonical Tango word shared by lessons and decks
         Optional<UserVocabularyProgress> findByUserIdAndTangoVocabularyId(
                         Long userId,

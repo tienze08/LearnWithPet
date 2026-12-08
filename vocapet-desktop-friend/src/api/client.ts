@@ -8,6 +8,18 @@ function clearExpiredSession() {
   }
 }
 
+/** An error answer; `kind` and `retryAfterSeconds` are only set for Gemini's 429 (see the backend's ErrorResponse). */
+export class ApiError extends Error {
+  constructor(
+    message: string,
+    readonly status: number,
+    readonly kind?: "RATE_LIMIT" | "QUOTA" | "UNKNOWN",
+    readonly retryAfterSeconds?: number,
+  ) {
+    super(message);
+  }
+}
+
 export async function apiFetch<T>(endpoint: string, options?: RequestInit): Promise<T> {
   const request = (token: string | null) =>
     fetch(`${API_URL}${endpoint}`, {
@@ -50,7 +62,7 @@ export async function apiFetch<T>(endpoint: string, options?: RequestInit): Prom
   }
 
   const text = await response.text();
-  let data: { message?: string } | null = null;
+  let data: { message?: string; kind?: ApiError["kind"]; retryAfterSeconds?: number } | null = null;
   try {
     data = text ? JSON.parse(text) : null;
   } catch {
@@ -58,7 +70,12 @@ export async function apiFetch<T>(endpoint: string, options?: RequestInit): Prom
   }
 
   if (!response.ok) {
-    throw new Error(data?.message || `HTTP ${response.status} - Unknown error`);
+    throw new ApiError(
+      data?.message || `HTTP ${response.status} - Unknown error`,
+      response.status,
+      data?.kind,
+      data?.retryAfterSeconds,
+    );
   }
 
   return data as T;

@@ -438,7 +438,9 @@ public class StudySessionServiceImpl implements StudySessionService {
                                 .example(v.getExample())
                                 .difficulty(v.getDifficulty())
                                 .partOfSpeech(v.getPartOfSpeech());
+                b.hanViet(v.getHanViet());
                 TangoVocabulary t = v.getTangoVocabulary();
+                if (t == null) b.kana(v.getReading());
                 if (t != null) {
                         b.kana(t.getKana()).romaji(t.getRomaji());
                         tangoLessonVocabularyRepository.findPublishedByVocabularyIds(List.of(t.getId())).stream()

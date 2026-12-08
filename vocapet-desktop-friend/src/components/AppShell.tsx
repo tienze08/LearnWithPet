@@ -18,6 +18,7 @@ import {
 import {
   BookOpen,
   Dumbbell,
+  GraduationCap,
   Headphones,
   CalendarCheck,
   CalendarClock,
@@ -40,6 +41,9 @@ import { Logo } from "@/components/ref/Logo";
 const LIBRARY_PATHS = ["/app/library", "/app/japanese", "/app/reader"];
 /** Study runs full screen: no sidebar, no nav, only the lesson and its own exit. */
 const FOCUS_PATHS = ["/app/path/study"];
+const EXAMS_PATH = "/app/japanese/exams";
+/** Sitting an exam is full screen too. */
+const EXAM_ATTEMPT = /^\/app\/japanese\/exams\/[^/]+\/attempt\//;
 
 function usePath() {
   return useRouterState({ select: (s) => s.location.pathname });
@@ -73,7 +77,10 @@ function NavLink({
 }) {
   const path = usePath();
   const active =
-    path === to || (to !== "/app" && path.startsWith(to)) || match.some((m) => path.startsWith(m));
+    path === to ||
+    (to !== "/app" && path.startsWith(to)) ||
+    // The exam center lives under /app/japanese but is not part of the library.
+    (!path.startsWith(EXAMS_PATH) && match.some((m) => path.startsWith(m)));
   if (compact) {
     return (
       <Link
@@ -190,6 +197,12 @@ function AccountMenu({ withName, extra }: { withName?: boolean; extra?: boolean 
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
         {extra && (
+          <DropdownMenuItem onSelect={() => navigate({ to: EXAMS_PATH })}>
+            <GraduationCap className="mr-2 h-4 w-4" />
+            Thi thử JLPT
+          </DropdownMenuItem>
+        )}
+        {extra && (
           <DropdownMenuItem onSelect={() => navigate({ to: "/app/listening" })}>
             <Headphones className="mr-2 h-4 w-4" />
             Luyện nghe
@@ -293,6 +306,11 @@ function DesktopSidebar() {
         <NavLink to="/app/listening" icon={<Headphones className="h-4 w-4" />} label="Luyện nghe" />
         <NavLink to="/app/shadowing" icon={<Mic className="h-4 w-4" />} label="Shadowing" />
         <NavLink to="/app/practice" icon={<Dumbbell className="h-4 w-4" />} label="Luyện tập" />
+        <NavLink
+          to={EXAMS_PATH}
+          icon={<GraduationCap className="h-4 w-4" />}
+          label="Thi thử JLPT"
+        />
         <NavLink to="/app/decks" icon={<Layers className="h-4 w-4" />} label="Flashcards" />
         <NavLink to="/app/progress" icon={<TrendingUp className="h-4 w-4" />} label="Tiến độ" />
         <NavLink to="/app/analytics" icon={<BarChart3 className="h-4 w-4" />} label="Phân tích" />
@@ -380,7 +398,7 @@ function sceneryFor(path: string): LandscapeVariant {
 function ShellInner() {
   usePetSync();
   const path = usePath();
-  if (FOCUS_PATHS.some((p) => path.startsWith(p))) {
+  if (FOCUS_PATHS.some((p) => path.startsWith(p)) || EXAM_ATTEMPT.test(path)) {
     return (
       <main className="min-h-screen">
         <Outlet />

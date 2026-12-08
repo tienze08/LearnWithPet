@@ -93,6 +93,7 @@ public class LearningReviewService {
                     .orElse(t.getMeanings().isEmpty() ? "" : t.getMeanings().get(0).getMeaning());
         } else {
             word = v != null ? v.getWord() : "";
+            kana = v != null ? v.getReading() : null;
             meaning = v != null && v.getMeaning() != null ? v.getMeaning() : "";
         }
         return new ReviewItem(

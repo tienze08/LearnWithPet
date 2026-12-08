@@ -1,11 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
+import { VideoWorkspace } from "@/components/listening/VideoWorkspace";
 import { Workspace } from "@/components/listening/Workspace";
 import { EmptyBlock, ErrorBlock, LoadingBlock } from "@/components/tango/shared";
 import { GRAMMAR_LEVELS } from "@/data/japanese/grammar";
 import {
   useListeningLessonsQuery,
   useListeningProgressQuery,
+  useVideoLessonsQuery,
 } from "@/hooks/queries/listening.queries";
 import { exercisesFor } from "@/lib/listening/session";
 import type { Lesson } from "@/lib/listening/types";
@@ -29,6 +31,12 @@ function ListeningLesson() {
   // Lesson ids start with their level: "n5-station".
   const level = GRAMMAR_LEVELS.find((l) => lessonId.startsWith(`${l.toLowerCase()}-`)) ?? "N5";
   const lessons = useListeningLessonsQuery(level);
+  const videos = useVideoLessonsQuery(level);
+
+  if (videos.isPending) return <LoadingBlock rows={4} label="Đang tải bài nghe" />;
+  if (videos.isError) return <ErrorBlock error={videos.error} onRetry={() => videos.refetch()} />;
+  const video = videos.data.find((l) => l.id === lessonId);
+  if (video) return <VideoWorkspace key={lessonId} lesson={video} />;
 
   if (lessons.isPending) return <LoadingBlock rows={4} label="Đang tải bài nghe" />;
   if (lessons.isError)

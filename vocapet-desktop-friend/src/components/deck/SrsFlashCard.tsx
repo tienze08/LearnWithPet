@@ -314,6 +314,7 @@ export default function StudySessionFlashcards({ deckId }: Props) {
                     <h2 className="studio-head text-5xl">{data.word}</h2>
                   )}
                   {data.romaji && <p className="text-sm studio-muted">{data.romaji}</p>}
+                  {data.hanViet && <p className="text-sm uppercase studio-muted">{data.hanViet}</p>}
                   <button
                     type="button"
                     aria-label={`Nghe cách đọc ${data.word}`}

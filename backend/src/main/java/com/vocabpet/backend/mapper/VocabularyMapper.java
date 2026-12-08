@@ -30,7 +30,8 @@ public class VocabularyMapper {
                 .difficulty(vocabulary.getDifficulty().name())
                 .partOfSpeech(vocabulary.getPartOfSpeech().name())
                 .deckId(vocabulary.getDeck().getId())
-                .kana(vocabulary.getTangoVocabulary() == null ? null : vocabulary.getTangoVocabulary().getKana())
+                .kana(vocabulary.getTangoVocabulary() == null ? vocabulary.getReading() : vocabulary.getTangoVocabulary().getKana())
+                .hanViet(vocabulary.getHanViet())
                 .romaji(vocabulary.getTangoVocabulary() == null ? null : vocabulary.getTangoVocabulary().getRomaji())
                 .build();
     }

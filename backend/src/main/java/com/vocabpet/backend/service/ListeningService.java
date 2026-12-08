@@ -43,7 +43,7 @@ public class ListeningService {
 
         List<ListeningAnswer> answers = new ArrayList<>(req.answers().stream()
                 .map(a -> new ListeningAnswer(a.questionId(), a.type(), a.difficulty(), a.correct(), a.replays(),
-                        join(a.words()), join(a.grammar())))
+                        join(a.words()), join(a.grammar()), a.submittedText(), a.accuracy()))
                 .toList());
         ListeningAttempt saved = attempts.save(ListeningAttempt.builder()
                 .user(user)
@@ -94,7 +94,8 @@ public class ListeningService {
                 runs.stream().mapToInt(ListeningAttempt::getReplays).sum(),
                 runs.stream().mapToInt(ListeningAttempt::getDurationSeconds).sum(),
                 last.getCompletedAt(),
-                latest.entrySet().stream().filter(e -> !e.getValue()).map(Map.Entry::getKey).toList());
+                latest.entrySet().stream().filter(e -> !e.getValue()).map(Map.Entry::getKey).toList(),
+                latest.entrySet().stream().filter(Map.Entry::getValue).map(Map.Entry::getKey).toList());
     }
 
     private static void count(Map<String, int[]> into, String refs, boolean correct) {

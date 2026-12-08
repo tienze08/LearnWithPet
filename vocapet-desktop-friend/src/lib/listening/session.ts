@@ -9,6 +9,8 @@ export interface Answer {
   replays: number;
   words: string[];
   grammar: string[];
+  submittedText?: string;
+  accuracy?: number;
 }
 
 export const questionId = (lesson: Pick<Lesson, "id">, exercise: string, sub?: string) =>
@@ -42,6 +44,9 @@ export interface Submitted {
   correct: boolean;
   words?: string[];
   grammar?: string[];
+  /** What was typed and how close it was (0..1); kept for single-segment practice. */
+  submittedText?: string;
+  accuracy?: number;
 }
 
 export function toAnswers(
@@ -59,6 +64,8 @@ export function toAnswers(
     // Replays belong to the exercise; count them once.
     replays: i === 0 ? Math.min(replays, 999) : 0,
     words: r.words ?? [],
+    submittedText: r.submittedText?.slice(0, 500),
+    accuracy: r.accuracy,
     grammar: e.type === "dialogue" ? (r.grammar ?? []) : grammarOf(lesson, e),
   }));
 }

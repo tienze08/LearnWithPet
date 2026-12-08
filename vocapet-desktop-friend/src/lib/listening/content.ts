@@ -9,10 +9,12 @@ const kanjiOf = (text: string) => [...new Set(text.match(/\p{Script=Han}/gu) ?? 
 export function resolveLessons(file: ListeningFile, bank: Sentence[]): Lesson[] {
   const byId = new Map(bank.map((s) => [s.id, s]));
   const line = (l: SourceLine, index: number, lesson: string): Line => {
+    const timing = l.id ? { id: l.id, start: l.start, end: l.end } : {};
     if (l.ref) {
       const s = byId.get(l.ref);
       if (!s) throw new Error(`${lesson}: câu ${l.ref} không có trong Sentence Bank`);
       return {
+        ...timing,
         index,
         speaker: l.speaker,
         japanese: s.japanese,
@@ -25,6 +27,7 @@ export function resolveLessons(file: ListeningFile, bank: Sentence[]): Lesson[] 
     }
     if (!l.ja) throw new Error(`${lesson}: dòng ${index} thiếu nội dung`);
     return {
+      ...timing,
       index,
       speaker: l.speaker,
       japanese: l.ja,

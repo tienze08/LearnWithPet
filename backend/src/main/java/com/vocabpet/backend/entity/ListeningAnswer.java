@@ -31,4 +31,11 @@ public class ListeningAnswer {
 
     @Column(name = "grammar_ids", length = 2000)
     private String grammar;
+
+    @Column(name = "submitted_text", length = 500)
+    private String submittedText;
+
+    /** 0..1, how close the answer was; null for choice questions. */
+    @Column
+    private Double accuracy;
 }

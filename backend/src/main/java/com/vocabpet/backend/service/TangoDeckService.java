@@ -92,7 +92,7 @@ public class TangoDeckService {
                 .orElse("");
     }
 
-    private static PartOfSpeech toPartOfSpeech(TangoPartOfSpeech p) {
+    static PartOfSpeech toPartOfSpeech(TangoPartOfSpeech p) {
         if (p == null) return PartOfSpeech.NOUN;
         return switch (p) {
             case VERB_GODAN, VERB_ICHIDAN, VERB_IRREGULAR -> PartOfSpeech.VERB;

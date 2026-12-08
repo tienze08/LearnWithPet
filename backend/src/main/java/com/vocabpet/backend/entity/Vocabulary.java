@@ -41,6 +41,14 @@ public class Vocabulary {
     @JoinColumn(name = "tango_vocabulary_id")
     private TangoVocabulary tangoVocabulary;
 
+    /** Kana reading for cards that are not linked to a Tango word (e.g. saved from an exam); null otherwise. */
+    @Column(length = 100)
+    private String reading;
+
+    /** Sino-Vietnamese reading, shown on the card. Null when unknown. */
+    @Column(name = "han_viet", length = 100)
+    private String hanViet;
+
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "deck_id", nullable = false)
     private Deck deck;

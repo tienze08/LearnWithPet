@@ -107,6 +107,21 @@ class ListeningFlowTest {
     }
 
     @Test
+    void segmentAnswersAreKeptPerModeAndOutOfFullRuns() throws Exception {
+        String dictation = answer("dictation.s1", false, 0).replace("\"correct\"",
+                "\"submittedText\":\"えき\",\"accuracy\":0.4,\"correct\"");
+        send(run("attempt-0001", "SEGMENT", dictation)).andExpect(status().isCreated());
+        send(run("attempt-0002", "SEGMENT", answer("fill.s1", true, 0))).andExpect(status().isCreated());
+
+        mockMvc.perform(get(BASE + "/progress"))
+                .andExpect(jsonPath("$.lessons[0].attempts").value(0))
+                .andExpect(jsonPath("$.lessons[0].mistakes[0]").value("n5-station/dictation.s1"))
+                .andExpect(jsonPath("$.lessons[0].correct[0]").value("n5-station/fill.s1"));
+        assertThat(attempts.findAll().getFirst().getAnswers().getFirst().getSubmittedText()).isEqualTo("えき");
+        send(run("attempt-0003", "SEGMENT", dictation.replace("0.4", "2"))).andExpect(status().isBadRequest());
+    }
+
+    @Test
     void progressIsPerUser() throws Exception {
         send(run("attempt-0001", "FULL", answer("q1", false, 0))).andExpect(status().isCreated());
         mockMvc.perform(get(BASE + "/progress").with(user("other@example.com")))

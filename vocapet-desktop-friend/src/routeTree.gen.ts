@@ -9,61 +9,57 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as WelcomeRouteImport } from './routes/welcome'
-import { Route as RegisterRouteImport } from './routes/register'
-import { Route as LoginRouteImport } from './routes/login'
-import { Route as AppRouteImport } from './routes/app'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AppRouteImport } from './routes/app'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as RegisterRouteImport } from './routes/register'
+import { Route as WelcomeRouteImport } from './routes/welcome'
 import { Route as AppIndexRouteImport } from './routes/app.index'
-import { Route as AppWelcomeRouteImport } from './routes/app.welcome'
-import { Route as AppTasksRouteImport } from './routes/app.tasks'
-import { Route as AppReviewRouteImport } from './routes/app.review'
-import { Route as AppReaderRouteImport } from './routes/app.reader'
-import { Route as AppProgressRouteImport } from './routes/app.progress'
-import { Route as AppProfileRouteImport } from './routes/app.profile'
-import { Route as AppPracticeRouteImport } from './routes/app.practice'
-import { Route as AppPlanRouteImport } from './routes/app.plan'
-import { Route as AppPetsRouteImport } from './routes/app.pets'
-import { Route as AppLibraryRouteImport } from './routes/app.library'
-import { Route as AppAnalyticsRouteImport } from './routes/app.analytics'
 import { Route as AppAchievementsRouteImport } from './routes/app.achievements'
-import { Route as AppShadowingIndexRouteImport } from './routes/app.shadowing.index'
-import { Route as AppPathIndexRouteImport } from './routes/app.path.index'
-import { Route as AppListeningIndexRouteImport } from './routes/app.listening.index'
+import { Route as AppAnalyticsRouteImport } from './routes/app.analytics'
+import { Route as AppLibraryRouteImport } from './routes/app.library'
+import { Route as AppPetsRouteImport } from './routes/app.pets'
+import { Route as AppPlanRouteImport } from './routes/app.plan'
+import { Route as AppPracticeRouteImport } from './routes/app.practice'
+import { Route as AppProfileRouteImport } from './routes/app.profile'
+import { Route as AppProgressRouteImport } from './routes/app.progress'
+import { Route as AppReaderRouteImport } from './routes/app.reader'
+import { Route as AppReviewRouteImport } from './routes/app.review'
+import { Route as AppTasksRouteImport } from './routes/app.tasks'
+import { Route as AppWelcomeRouteImport } from './routes/app.welcome'
 import { Route as AppDecksIndexRouteImport } from './routes/app.decks.index'
-import { Route as AppShadowingUnitIdRouteImport } from './routes/app.shadowing.$unitId'
-import { Route as AppPathStudyRouteImport } from './routes/app.path.study'
-import { Route as AppPathSetupRouteImport } from './routes/app.path.setup'
-import { Route as AppPathRoadmapRouteImport } from './routes/app.path.roadmap'
-import { Route as AppListeningLessonIdRouteImport } from './routes/app.listening.$lessonId'
-import { Route as AppJapaneseKanjiSourcesRouteImport } from './routes/app.japanese.kanji-sources'
-import { Route as AppJapaneseKanjiMapRouteImport } from './routes/app.japanese.kanji-map'
-import { Route as AppJapaneseKanjiRouteImport } from './routes/app.japanese.kanji'
-import { Route as AppJapaneseKanaRouteImport } from './routes/app.japanese.kana'
-import { Route as AppJapaneseAlphabetRouteImport } from './routes/app.japanese.alphabet'
 import { Route as AppDecksDeckIdRouteImport } from './routes/app.decks.$deckId'
-import { Route as AppJapaneseTangoIndexRouteImport } from './routes/app.japanese.tango.index'
+import { Route as AppJapaneseAlphabetRouteImport } from './routes/app.japanese.alphabet'
+import { Route as AppJapaneseKanaRouteImport } from './routes/app.japanese.kana'
+import { Route as AppJapaneseKanjiRouteImport } from './routes/app.japanese.kanji'
+import { Route as AppJapaneseKanjiMapRouteImport } from './routes/app.japanese.kanji-map'
+import { Route as AppJapaneseKanjiSourcesRouteImport } from './routes/app.japanese.kanji-sources'
+import { Route as AppListeningIndexRouteImport } from './routes/app.listening.index'
+import { Route as AppListeningLessonIdRouteImport } from './routes/app.listening.$lessonId'
+import { Route as AppPathIndexRouteImport } from './routes/app.path.index'
+import { Route as AppPathRoadmapRouteImport } from './routes/app.path.roadmap'
+import { Route as AppPathSetupRouteImport } from './routes/app.path.setup'
+import { Route as AppPathStudyRouteImport } from './routes/app.path.study'
+import { Route as AppShadowingIndexRouteImport } from './routes/app.shadowing.index'
+import { Route as AppShadowingUnitIdRouteImport } from './routes/app.shadowing.$unitId'
+import { Route as AppJapaneseExamsIndexRouteImport } from './routes/app.japanese.exams.index'
+import { Route as AppJapaneseExamsNotebookRouteImport } from './routes/app.japanese.exams.notebook'
 import { Route as AppJapaneseGrammarIndexRouteImport } from './routes/app.japanese.grammar.index'
-import { Route as AppJapaneseTangoMistakesRouteImport } from './routes/app.japanese.tango.mistakes'
 import { Route as AppJapaneseGrammarGrammarIdRouteImport } from './routes/app.japanese.grammar.$grammarId'
-import { Route as AppJapaneseTangoVocabulariesVocabularyIdRouteImport } from './routes/app.japanese.tango.vocabularies.$vocabularyId'
-import { Route as AppJapaneseTangoPracticeLessonIdRouteImport } from './routes/app.japanese.tango.practice.$lessonId'
-import { Route as AppJapaneseTangoLessonsLessonIdRouteImport } from './routes/app.japanese.tango.lessons.$lessonId'
+import { Route as AppJapaneseTangoIndexRouteImport } from './routes/app.japanese.tango.index'
+import { Route as AppJapaneseTangoMistakesRouteImport } from './routes/app.japanese.tango.mistakes'
+import { Route as AppJapaneseExamsExamIdQuestionRouteImport } from './routes/app.japanese.exams.$examId.question'
+import { Route as AppJapaneseExamsExamIdSetupRouteImport } from './routes/app.japanese.exams.$examId.setup'
 import { Route as AppJapaneseTangoLearnLessonIdRouteImport } from './routes/app.japanese.tango.learn.$lessonId'
+import { Route as AppJapaneseTangoLessonsLessonIdRouteImport } from './routes/app.japanese.tango.lessons.$lessonId'
+import { Route as AppJapaneseTangoPracticeLessonIdRouteImport } from './routes/app.japanese.tango.practice.$lessonId'
+import { Route as AppJapaneseTangoVocabulariesVocabularyIdRouteImport } from './routes/app.japanese.tango.vocabularies.$vocabularyId'
+import { Route as AppJapaneseExamsExamIdAttemptAttemptIdRouteImport } from './routes/app.japanese.exams.$examId.attempt.$attemptId'
+import { Route as AppJapaneseExamsExamIdResultAttemptIdRouteImport } from './routes/app.japanese.exams.$examId.result.$attemptId'
 
-const WelcomeRoute = WelcomeRouteImport.update({
-  id: '/welcome',
-  path: '/welcome',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RegisterRoute = RegisterRouteImport.update({
-  id: '/register',
-  path: '/register',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LoginRoute = LoginRouteImport.update({
-  id: '/login',
-  path: '/login',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AppRoute = AppRouteImport.update({
@@ -71,9 +67,19 @@ const AppRoute = AppRouteImport.update({
   path: '/app',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RegisterRoute = RegisterRouteImport.update({
+  id: '/register',
+  path: '/register',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WelcomeRoute = WelcomeRouteImport.update({
+  id: '/welcome',
+  path: '/welcome',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AppIndexRoute = AppIndexRouteImport.update({
@@ -81,54 +87,9 @@ const AppIndexRoute = AppIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AppRoute,
 } as any)
-const AppWelcomeRoute = AppWelcomeRouteImport.update({
-  id: '/welcome',
-  path: '/welcome',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppTasksRoute = AppTasksRouteImport.update({
-  id: '/tasks',
-  path: '/tasks',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppReviewRoute = AppReviewRouteImport.update({
-  id: '/review',
-  path: '/review',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppReaderRoute = AppReaderRouteImport.update({
-  id: '/reader',
-  path: '/reader',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppProgressRoute = AppProgressRouteImport.update({
-  id: '/progress',
-  path: '/progress',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppProfileRoute = AppProfileRouteImport.update({
-  id: '/profile',
-  path: '/profile',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppPracticeRoute = AppPracticeRouteImport.update({
-  id: '/practice',
-  path: '/practice',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppPlanRoute = AppPlanRouteImport.update({
-  id: '/plan',
-  path: '/plan',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppPetsRoute = AppPetsRouteImport.update({
-  id: '/pets',
-  path: '/pets',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppLibraryRoute = AppLibraryRouteImport.update({
-  id: '/library',
-  path: '/library',
+const AppAchievementsRoute = AppAchievementsRouteImport.update({
+  id: '/achievements',
+  path: '/achievements',
   getParentRoute: () => AppRoute,
 } as any)
 const AppAnalyticsRoute = AppAnalyticsRouteImport.update({
@@ -136,24 +97,54 @@ const AppAnalyticsRoute = AppAnalyticsRouteImport.update({
   path: '/analytics',
   getParentRoute: () => AppRoute,
 } as any)
-const AppAchievementsRoute = AppAchievementsRouteImport.update({
-  id: '/achievements',
-  path: '/achievements',
+const AppLibraryRoute = AppLibraryRouteImport.update({
+  id: '/library',
+  path: '/library',
   getParentRoute: () => AppRoute,
 } as any)
-const AppShadowingIndexRoute = AppShadowingIndexRouteImport.update({
-  id: '/shadowing/',
-  path: '/shadowing/',
+const AppPetsRoute = AppPetsRouteImport.update({
+  id: '/pets',
+  path: '/pets',
   getParentRoute: () => AppRoute,
 } as any)
-const AppPathIndexRoute = AppPathIndexRouteImport.update({
-  id: '/path/',
-  path: '/path/',
+const AppPlanRoute = AppPlanRouteImport.update({
+  id: '/plan',
+  path: '/plan',
   getParentRoute: () => AppRoute,
 } as any)
-const AppListeningIndexRoute = AppListeningIndexRouteImport.update({
-  id: '/listening/',
-  path: '/listening/',
+const AppPracticeRoute = AppPracticeRouteImport.update({
+  id: '/practice',
+  path: '/practice',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppProfileRoute = AppProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppProgressRoute = AppProgressRouteImport.update({
+  id: '/progress',
+  path: '/progress',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppReaderRoute = AppReaderRouteImport.update({
+  id: '/reader',
+  path: '/reader',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppReviewRoute = AppReviewRouteImport.update({
+  id: '/review',
+  path: '/review',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppTasksRoute = AppTasksRouteImport.update({
+  id: '/tasks',
+  path: '/tasks',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppWelcomeRoute = AppWelcomeRouteImport.update({
+  id: '/welcome',
+  path: '/welcome',
   getParentRoute: () => AppRoute,
 } as any)
 const AppDecksIndexRoute = AppDecksIndexRouteImport.update({
@@ -161,49 +152,9 @@ const AppDecksIndexRoute = AppDecksIndexRouteImport.update({
   path: '/decks/',
   getParentRoute: () => AppRoute,
 } as any)
-const AppShadowingUnitIdRoute = AppShadowingUnitIdRouteImport.update({
-  id: '/shadowing/$unitId',
-  path: '/shadowing/$unitId',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppPathStudyRoute = AppPathStudyRouteImport.update({
-  id: '/path/study',
-  path: '/path/study',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppPathSetupRoute = AppPathSetupRouteImport.update({
-  id: '/path/setup',
-  path: '/path/setup',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppPathRoadmapRoute = AppPathRoadmapRouteImport.update({
-  id: '/path/roadmap',
-  path: '/path/roadmap',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppListeningLessonIdRoute = AppListeningLessonIdRouteImport.update({
-  id: '/listening/$lessonId',
-  path: '/listening/$lessonId',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppJapaneseKanjiSourcesRoute = AppJapaneseKanjiSourcesRouteImport.update({
-  id: '/japanese/kanji-sources',
-  path: '/japanese/kanji-sources',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppJapaneseKanjiMapRoute = AppJapaneseKanjiMapRouteImport.update({
-  id: '/japanese/kanji-map',
-  path: '/japanese/kanji-map',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppJapaneseKanjiRoute = AppJapaneseKanjiRouteImport.update({
-  id: '/japanese/kanji',
-  path: '/japanese/kanji',
-  getParentRoute: () => AppRoute,
-} as any)
-const AppJapaneseKanaRoute = AppJapaneseKanaRouteImport.update({
-  id: '/japanese/kana',
-  path: '/japanese/kana',
+const AppDecksDeckIdRoute = AppDecksDeckIdRouteImport.update({
+  id: '/decks/$deckId',
+  path: '/decks/$deckId',
   getParentRoute: () => AppRoute,
 } as any)
 const AppJapaneseAlphabetRoute = AppJapaneseAlphabetRouteImport.update({
@@ -211,19 +162,91 @@ const AppJapaneseAlphabetRoute = AppJapaneseAlphabetRouteImport.update({
   path: '/japanese/alphabet',
   getParentRoute: () => AppRoute,
 } as any)
-const AppDecksDeckIdRoute = AppDecksDeckIdRouteImport.update({
-  id: '/decks/$deckId',
-  path: '/decks/$deckId',
+const AppJapaneseKanaRoute = AppJapaneseKanaRouteImport.update({
+  id: '/japanese/kana',
+  path: '/japanese/kana',
   getParentRoute: () => AppRoute,
 } as any)
-const AppJapaneseTangoIndexRoute = AppJapaneseTangoIndexRouteImport.update({
-  id: '/japanese/tango/',
-  path: '/japanese/tango/',
+const AppJapaneseKanjiRoute = AppJapaneseKanjiRouteImport.update({
+  id: '/japanese/kanji',
+  path: '/japanese/kanji',
   getParentRoute: () => AppRoute,
 } as any)
+const AppJapaneseKanjiMapRoute = AppJapaneseKanjiMapRouteImport.update({
+  id: '/japanese/kanji-map',
+  path: '/japanese/kanji-map',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppJapaneseKanjiSourcesRoute = AppJapaneseKanjiSourcesRouteImport.update({
+  id: '/japanese/kanji-sources',
+  path: '/japanese/kanji-sources',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppListeningIndexRoute = AppListeningIndexRouteImport.update({
+  id: '/listening/',
+  path: '/listening/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppListeningLessonIdRoute = AppListeningLessonIdRouteImport.update({
+  id: '/listening/$lessonId',
+  path: '/listening/$lessonId',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppPathIndexRoute = AppPathIndexRouteImport.update({
+  id: '/path/',
+  path: '/path/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppPathRoadmapRoute = AppPathRoadmapRouteImport.update({
+  id: '/path/roadmap',
+  path: '/path/roadmap',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppPathSetupRoute = AppPathSetupRouteImport.update({
+  id: '/path/setup',
+  path: '/path/setup',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppPathStudyRoute = AppPathStudyRouteImport.update({
+  id: '/path/study',
+  path: '/path/study',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppShadowingIndexRoute = AppShadowingIndexRouteImport.update({
+  id: '/shadowing/',
+  path: '/shadowing/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppShadowingUnitIdRoute = AppShadowingUnitIdRouteImport.update({
+  id: '/shadowing/$unitId',
+  path: '/shadowing/$unitId',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppJapaneseExamsIndexRoute = AppJapaneseExamsIndexRouteImport.update({
+  id: '/japanese/exams/',
+  path: '/japanese/exams/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppJapaneseExamsNotebookRoute =
+  AppJapaneseExamsNotebookRouteImport.update({
+    id: '/japanese/exams/notebook',
+    path: '/japanese/exams/notebook',
+    getParentRoute: () => AppRoute,
+  } as any)
 const AppJapaneseGrammarIndexRoute = AppJapaneseGrammarIndexRouteImport.update({
   id: '/japanese/grammar/',
   path: '/japanese/grammar/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppJapaneseGrammarGrammarIdRoute =
+  AppJapaneseGrammarGrammarIdRouteImport.update({
+    id: '/japanese/grammar/$grammarId',
+    path: '/japanese/grammar/$grammarId',
+    getParentRoute: () => AppRoute,
+  } as any)
+const AppJapaneseTangoIndexRoute = AppJapaneseTangoIndexRouteImport.update({
+  id: '/japanese/tango/',
+  path: '/japanese/tango/',
   getParentRoute: () => AppRoute,
 } as any)
 const AppJapaneseTangoMistakesRoute =
@@ -232,22 +255,22 @@ const AppJapaneseTangoMistakesRoute =
     path: '/japanese/tango/mistakes',
     getParentRoute: () => AppRoute,
   } as any)
-const AppJapaneseGrammarGrammarIdRoute =
-  AppJapaneseGrammarGrammarIdRouteImport.update({
-    id: '/japanese/grammar/$grammarId',
-    path: '/japanese/grammar/$grammarId',
+const AppJapaneseExamsExamIdQuestionRoute =
+  AppJapaneseExamsExamIdQuestionRouteImport.update({
+    id: '/japanese/exams/$examId/question',
+    path: '/japanese/exams/$examId/question',
     getParentRoute: () => AppRoute,
   } as any)
-const AppJapaneseTangoVocabulariesVocabularyIdRoute =
-  AppJapaneseTangoVocabulariesVocabularyIdRouteImport.update({
-    id: '/japanese/tango/vocabularies/$vocabularyId',
-    path: '/japanese/tango/vocabularies/$vocabularyId',
+const AppJapaneseExamsExamIdSetupRoute =
+  AppJapaneseExamsExamIdSetupRouteImport.update({
+    id: '/japanese/exams/$examId/setup',
+    path: '/japanese/exams/$examId/setup',
     getParentRoute: () => AppRoute,
   } as any)
-const AppJapaneseTangoPracticeLessonIdRoute =
-  AppJapaneseTangoPracticeLessonIdRouteImport.update({
-    id: '/japanese/tango/practice/$lessonId',
-    path: '/japanese/tango/practice/$lessonId',
+const AppJapaneseTangoLearnLessonIdRoute =
+  AppJapaneseTangoLearnLessonIdRouteImport.update({
+    id: '/japanese/tango/learn/$lessonId',
+    path: '/japanese/tango/learn/$lessonId',
     getParentRoute: () => AppRoute,
   } as any)
 const AppJapaneseTangoLessonsLessonIdRoute =
@@ -256,10 +279,28 @@ const AppJapaneseTangoLessonsLessonIdRoute =
     path: '/japanese/tango/lessons/$lessonId',
     getParentRoute: () => AppRoute,
   } as any)
-const AppJapaneseTangoLearnLessonIdRoute =
-  AppJapaneseTangoLearnLessonIdRouteImport.update({
-    id: '/japanese/tango/learn/$lessonId',
-    path: '/japanese/tango/learn/$lessonId',
+const AppJapaneseTangoPracticeLessonIdRoute =
+  AppJapaneseTangoPracticeLessonIdRouteImport.update({
+    id: '/japanese/tango/practice/$lessonId',
+    path: '/japanese/tango/practice/$lessonId',
+    getParentRoute: () => AppRoute,
+  } as any)
+const AppJapaneseTangoVocabulariesVocabularyIdRoute =
+  AppJapaneseTangoVocabulariesVocabularyIdRouteImport.update({
+    id: '/japanese/tango/vocabularies/$vocabularyId',
+    path: '/japanese/tango/vocabularies/$vocabularyId',
+    getParentRoute: () => AppRoute,
+  } as any)
+const AppJapaneseExamsExamIdAttemptAttemptIdRoute =
+  AppJapaneseExamsExamIdAttemptAttemptIdRouteImport.update({
+    id: '/japanese/exams/$examId/attempt/$attemptId',
+    path: '/japanese/exams/$examId/attempt/$attemptId',
+    getParentRoute: () => AppRoute,
+  } as any)
+const AppJapaneseExamsExamIdResultAttemptIdRoute =
+  AppJapaneseExamsExamIdResultAttemptIdRouteImport.update({
+    id: '/japanese/exams/$examId/result/$attemptId',
+    path: '/japanese/exams/$examId/result/$attemptId',
     getParentRoute: () => AppRoute,
   } as any)
 
@@ -297,14 +338,20 @@ export interface FileRoutesByFullPath {
   '/app/listening/': typeof AppListeningIndexRoute
   '/app/path/': typeof AppPathIndexRoute
   '/app/shadowing/': typeof AppShadowingIndexRoute
+  '/app/japanese/exams/notebook': typeof AppJapaneseExamsNotebookRoute
   '/app/japanese/grammar/$grammarId': typeof AppJapaneseGrammarGrammarIdRoute
   '/app/japanese/tango/mistakes': typeof AppJapaneseTangoMistakesRoute
+  '/app/japanese/exams/': typeof AppJapaneseExamsIndexRoute
   '/app/japanese/grammar/': typeof AppJapaneseGrammarIndexRoute
   '/app/japanese/tango/': typeof AppJapaneseTangoIndexRoute
+  '/app/japanese/exams/$examId/question': typeof AppJapaneseExamsExamIdQuestionRoute
+  '/app/japanese/exams/$examId/setup': typeof AppJapaneseExamsExamIdSetupRoute
   '/app/japanese/tango/learn/$lessonId': typeof AppJapaneseTangoLearnLessonIdRoute
   '/app/japanese/tango/lessons/$lessonId': typeof AppJapaneseTangoLessonsLessonIdRoute
   '/app/japanese/tango/practice/$lessonId': typeof AppJapaneseTangoPracticeLessonIdRoute
   '/app/japanese/tango/vocabularies/$vocabularyId': typeof AppJapaneseTangoVocabulariesVocabularyIdRoute
+  '/app/japanese/exams/$examId/attempt/$attemptId': typeof AppJapaneseExamsExamIdAttemptAttemptIdRoute
+  '/app/japanese/exams/$examId/result/$attemptId': typeof AppJapaneseExamsExamIdResultAttemptIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -339,14 +386,20 @@ export interface FileRoutesByTo {
   '/app/listening': typeof AppListeningIndexRoute
   '/app/path': typeof AppPathIndexRoute
   '/app/shadowing': typeof AppShadowingIndexRoute
+  '/app/japanese/exams/notebook': typeof AppJapaneseExamsNotebookRoute
   '/app/japanese/grammar/$grammarId': typeof AppJapaneseGrammarGrammarIdRoute
   '/app/japanese/tango/mistakes': typeof AppJapaneseTangoMistakesRoute
+  '/app/japanese/exams': typeof AppJapaneseExamsIndexRoute
   '/app/japanese/grammar': typeof AppJapaneseGrammarIndexRoute
   '/app/japanese/tango': typeof AppJapaneseTangoIndexRoute
+  '/app/japanese/exams/$examId/question': typeof AppJapaneseExamsExamIdQuestionRoute
+  '/app/japanese/exams/$examId/setup': typeof AppJapaneseExamsExamIdSetupRoute
   '/app/japanese/tango/learn/$lessonId': typeof AppJapaneseTangoLearnLessonIdRoute
   '/app/japanese/tango/lessons/$lessonId': typeof AppJapaneseTangoLessonsLessonIdRoute
   '/app/japanese/tango/practice/$lessonId': typeof AppJapaneseTangoPracticeLessonIdRoute
   '/app/japanese/tango/vocabularies/$vocabularyId': typeof AppJapaneseTangoVocabulariesVocabularyIdRoute
+  '/app/japanese/exams/$examId/attempt/$attemptId': typeof AppJapaneseExamsExamIdAttemptAttemptIdRoute
+  '/app/japanese/exams/$examId/result/$attemptId': typeof AppJapaneseExamsExamIdResultAttemptIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -383,14 +436,20 @@ export interface FileRoutesById {
   '/app/listening/': typeof AppListeningIndexRoute
   '/app/path/': typeof AppPathIndexRoute
   '/app/shadowing/': typeof AppShadowingIndexRoute
+  '/app/japanese/exams/notebook': typeof AppJapaneseExamsNotebookRoute
   '/app/japanese/grammar/$grammarId': typeof AppJapaneseGrammarGrammarIdRoute
   '/app/japanese/tango/mistakes': typeof AppJapaneseTangoMistakesRoute
+  '/app/japanese/exams/': typeof AppJapaneseExamsIndexRoute
   '/app/japanese/grammar/': typeof AppJapaneseGrammarIndexRoute
   '/app/japanese/tango/': typeof AppJapaneseTangoIndexRoute
+  '/app/japanese/exams/$examId/question': typeof AppJapaneseExamsExamIdQuestionRoute
+  '/app/japanese/exams/$examId/setup': typeof AppJapaneseExamsExamIdSetupRoute
   '/app/japanese/tango/learn/$lessonId': typeof AppJapaneseTangoLearnLessonIdRoute
   '/app/japanese/tango/lessons/$lessonId': typeof AppJapaneseTangoLessonsLessonIdRoute
   '/app/japanese/tango/practice/$lessonId': typeof AppJapaneseTangoPracticeLessonIdRoute
   '/app/japanese/tango/vocabularies/$vocabularyId': typeof AppJapaneseTangoVocabulariesVocabularyIdRoute
+  '/app/japanese/exams/$examId/attempt/$attemptId': typeof AppJapaneseExamsExamIdAttemptAttemptIdRoute
+  '/app/japanese/exams/$examId/result/$attemptId': typeof AppJapaneseExamsExamIdResultAttemptIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -428,14 +487,20 @@ export interface FileRouteTypes {
     | '/app/listening/'
     | '/app/path/'
     | '/app/shadowing/'
+    | '/app/japanese/exams/notebook'
     | '/app/japanese/grammar/$grammarId'
     | '/app/japanese/tango/mistakes'
+    | '/app/japanese/exams/'
     | '/app/japanese/grammar/'
     | '/app/japanese/tango/'
+    | '/app/japanese/exams/$examId/question'
+    | '/app/japanese/exams/$examId/setup'
     | '/app/japanese/tango/learn/$lessonId'
     | '/app/japanese/tango/lessons/$lessonId'
     | '/app/japanese/tango/practice/$lessonId'
     | '/app/japanese/tango/vocabularies/$vocabularyId'
+    | '/app/japanese/exams/$examId/attempt/$attemptId'
+    | '/app/japanese/exams/$examId/result/$attemptId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -470,14 +535,20 @@ export interface FileRouteTypes {
     | '/app/listening'
     | '/app/path'
     | '/app/shadowing'
+    | '/app/japanese/exams/notebook'
     | '/app/japanese/grammar/$grammarId'
     | '/app/japanese/tango/mistakes'
+    | '/app/japanese/exams'
     | '/app/japanese/grammar'
     | '/app/japanese/tango'
+    | '/app/japanese/exams/$examId/question'
+    | '/app/japanese/exams/$examId/setup'
     | '/app/japanese/tango/learn/$lessonId'
     | '/app/japanese/tango/lessons/$lessonId'
     | '/app/japanese/tango/practice/$lessonId'
     | '/app/japanese/tango/vocabularies/$vocabularyId'
+    | '/app/japanese/exams/$examId/attempt/$attemptId'
+    | '/app/japanese/exams/$examId/result/$attemptId'
   id:
     | '__root__'
     | '/'
@@ -513,14 +584,20 @@ export interface FileRouteTypes {
     | '/app/listening/'
     | '/app/path/'
     | '/app/shadowing/'
+    | '/app/japanese/exams/notebook'
     | '/app/japanese/grammar/$grammarId'
     | '/app/japanese/tango/mistakes'
+    | '/app/japanese/exams/'
     | '/app/japanese/grammar/'
     | '/app/japanese/tango/'
+    | '/app/japanese/exams/$examId/question'
+    | '/app/japanese/exams/$examId/setup'
     | '/app/japanese/tango/learn/$lessonId'
     | '/app/japanese/tango/lessons/$lessonId'
     | '/app/japanese/tango/practice/$lessonId'
     | '/app/japanese/tango/vocabularies/$vocabularyId'
+    | '/app/japanese/exams/$examId/attempt/$attemptId'
+    | '/app/japanese/exams/$examId/result/$attemptId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -533,25 +610,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/welcome': {
-      id: '/welcome'
-      path: '/welcome'
-      fullPath: '/welcome'
-      preLoaderRoute: typeof WelcomeRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/register': {
-      id: '/register'
-      path: '/register'
-      fullPath: '/register'
-      preLoaderRoute: typeof RegisterRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/login': {
-      id: '/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof LoginRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/app': {
@@ -561,11 +624,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/register': {
+      id: '/register'
+      path: '/register'
+      fullPath: '/register'
+      preLoaderRoute: typeof RegisterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/welcome': {
+      id: '/welcome'
+      path: '/welcome'
+      fullPath: '/welcome'
+      preLoaderRoute: typeof WelcomeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/app/': {
@@ -575,74 +652,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppIndexRouteImport
       parentRoute: typeof AppRoute
     }
-    '/app/welcome': {
-      id: '/app/welcome'
-      path: '/welcome'
-      fullPath: '/app/welcome'
-      preLoaderRoute: typeof AppWelcomeRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/tasks': {
-      id: '/app/tasks'
-      path: '/tasks'
-      fullPath: '/app/tasks'
-      preLoaderRoute: typeof AppTasksRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/review': {
-      id: '/app/review'
-      path: '/review'
-      fullPath: '/app/review'
-      preLoaderRoute: typeof AppReviewRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/reader': {
-      id: '/app/reader'
-      path: '/reader'
-      fullPath: '/app/reader'
-      preLoaderRoute: typeof AppReaderRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/progress': {
-      id: '/app/progress'
-      path: '/progress'
-      fullPath: '/app/progress'
-      preLoaderRoute: typeof AppProgressRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/profile': {
-      id: '/app/profile'
-      path: '/profile'
-      fullPath: '/app/profile'
-      preLoaderRoute: typeof AppProfileRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/practice': {
-      id: '/app/practice'
-      path: '/practice'
-      fullPath: '/app/practice'
-      preLoaderRoute: typeof AppPracticeRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/plan': {
-      id: '/app/plan'
-      path: '/plan'
-      fullPath: '/app/plan'
-      preLoaderRoute: typeof AppPlanRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/pets': {
-      id: '/app/pets'
-      path: '/pets'
-      fullPath: '/app/pets'
-      preLoaderRoute: typeof AppPetsRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/library': {
-      id: '/app/library'
-      path: '/library'
-      fullPath: '/app/library'
-      preLoaderRoute: typeof AppLibraryRouteImport
+    '/app/achievements': {
+      id: '/app/achievements'
+      path: '/achievements'
+      fullPath: '/app/achievements'
+      preLoaderRoute: typeof AppAchievementsRouteImport
       parentRoute: typeof AppRoute
     }
     '/app/analytics': {
@@ -652,32 +666,74 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppAnalyticsRouteImport
       parentRoute: typeof AppRoute
     }
-    '/app/achievements': {
-      id: '/app/achievements'
-      path: '/achievements'
-      fullPath: '/app/achievements'
-      preLoaderRoute: typeof AppAchievementsRouteImport
+    '/app/library': {
+      id: '/app/library'
+      path: '/library'
+      fullPath: '/app/library'
+      preLoaderRoute: typeof AppLibraryRouteImport
       parentRoute: typeof AppRoute
     }
-    '/app/shadowing/': {
-      id: '/app/shadowing/'
-      path: '/shadowing'
-      fullPath: '/app/shadowing/'
-      preLoaderRoute: typeof AppShadowingIndexRouteImport
+    '/app/pets': {
+      id: '/app/pets'
+      path: '/pets'
+      fullPath: '/app/pets'
+      preLoaderRoute: typeof AppPetsRouteImport
       parentRoute: typeof AppRoute
     }
-    '/app/path/': {
-      id: '/app/path/'
-      path: '/path'
-      fullPath: '/app/path/'
-      preLoaderRoute: typeof AppPathIndexRouteImport
+    '/app/plan': {
+      id: '/app/plan'
+      path: '/plan'
+      fullPath: '/app/plan'
+      preLoaderRoute: typeof AppPlanRouteImport
       parentRoute: typeof AppRoute
     }
-    '/app/listening/': {
-      id: '/app/listening/'
-      path: '/listening'
-      fullPath: '/app/listening/'
-      preLoaderRoute: typeof AppListeningIndexRouteImport
+    '/app/practice': {
+      id: '/app/practice'
+      path: '/practice'
+      fullPath: '/app/practice'
+      preLoaderRoute: typeof AppPracticeRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/profile': {
+      id: '/app/profile'
+      path: '/profile'
+      fullPath: '/app/profile'
+      preLoaderRoute: typeof AppProfileRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/progress': {
+      id: '/app/progress'
+      path: '/progress'
+      fullPath: '/app/progress'
+      preLoaderRoute: typeof AppProgressRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/reader': {
+      id: '/app/reader'
+      path: '/reader'
+      fullPath: '/app/reader'
+      preLoaderRoute: typeof AppReaderRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/review': {
+      id: '/app/review'
+      path: '/review'
+      fullPath: '/app/review'
+      preLoaderRoute: typeof AppReviewRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/tasks': {
+      id: '/app/tasks'
+      path: '/tasks'
+      fullPath: '/app/tasks'
+      preLoaderRoute: typeof AppTasksRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/welcome': {
+      id: '/app/welcome'
+      path: '/welcome'
+      fullPath: '/app/welcome'
+      preLoaderRoute: typeof AppWelcomeRouteImport
       parentRoute: typeof AppRoute
     }
     '/app/decks/': {
@@ -687,67 +743,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppDecksIndexRouteImport
       parentRoute: typeof AppRoute
     }
-    '/app/shadowing/$unitId': {
-      id: '/app/shadowing/$unitId'
-      path: '/shadowing/$unitId'
-      fullPath: '/app/shadowing/$unitId'
-      preLoaderRoute: typeof AppShadowingUnitIdRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/path/study': {
-      id: '/app/path/study'
-      path: '/path/study'
-      fullPath: '/app/path/study'
-      preLoaderRoute: typeof AppPathStudyRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/path/setup': {
-      id: '/app/path/setup'
-      path: '/path/setup'
-      fullPath: '/app/path/setup'
-      preLoaderRoute: typeof AppPathSetupRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/path/roadmap': {
-      id: '/app/path/roadmap'
-      path: '/path/roadmap'
-      fullPath: '/app/path/roadmap'
-      preLoaderRoute: typeof AppPathRoadmapRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/listening/$lessonId': {
-      id: '/app/listening/$lessonId'
-      path: '/listening/$lessonId'
-      fullPath: '/app/listening/$lessonId'
-      preLoaderRoute: typeof AppListeningLessonIdRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/japanese/kanji-sources': {
-      id: '/app/japanese/kanji-sources'
-      path: '/japanese/kanji-sources'
-      fullPath: '/app/japanese/kanji-sources'
-      preLoaderRoute: typeof AppJapaneseKanjiSourcesRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/japanese/kanji-map': {
-      id: '/app/japanese/kanji-map'
-      path: '/japanese/kanji-map'
-      fullPath: '/app/japanese/kanji-map'
-      preLoaderRoute: typeof AppJapaneseKanjiMapRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/japanese/kanji': {
-      id: '/app/japanese/kanji'
-      path: '/japanese/kanji'
-      fullPath: '/app/japanese/kanji'
-      preLoaderRoute: typeof AppJapaneseKanjiRouteImport
-      parentRoute: typeof AppRoute
-    }
-    '/app/japanese/kana': {
-      id: '/app/japanese/kana'
-      path: '/japanese/kana'
-      fullPath: '/app/japanese/kana'
-      preLoaderRoute: typeof AppJapaneseKanaRouteImport
+    '/app/decks/$deckId': {
+      id: '/app/decks/$deckId'
+      path: '/decks/$deckId'
+      fullPath: '/app/decks/$deckId'
+      preLoaderRoute: typeof AppDecksDeckIdRouteImport
       parentRoute: typeof AppRoute
     }
     '/app/japanese/alphabet': {
@@ -757,18 +757,102 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppJapaneseAlphabetRouteImport
       parentRoute: typeof AppRoute
     }
-    '/app/decks/$deckId': {
-      id: '/app/decks/$deckId'
-      path: '/decks/$deckId'
-      fullPath: '/app/decks/$deckId'
-      preLoaderRoute: typeof AppDecksDeckIdRouteImport
+    '/app/japanese/kana': {
+      id: '/app/japanese/kana'
+      path: '/japanese/kana'
+      fullPath: '/app/japanese/kana'
+      preLoaderRoute: typeof AppJapaneseKanaRouteImport
       parentRoute: typeof AppRoute
     }
-    '/app/japanese/tango/': {
-      id: '/app/japanese/tango/'
-      path: '/japanese/tango'
-      fullPath: '/app/japanese/tango/'
-      preLoaderRoute: typeof AppJapaneseTangoIndexRouteImport
+    '/app/japanese/kanji': {
+      id: '/app/japanese/kanji'
+      path: '/japanese/kanji'
+      fullPath: '/app/japanese/kanji'
+      preLoaderRoute: typeof AppJapaneseKanjiRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/japanese/kanji-map': {
+      id: '/app/japanese/kanji-map'
+      path: '/japanese/kanji-map'
+      fullPath: '/app/japanese/kanji-map'
+      preLoaderRoute: typeof AppJapaneseKanjiMapRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/japanese/kanji-sources': {
+      id: '/app/japanese/kanji-sources'
+      path: '/japanese/kanji-sources'
+      fullPath: '/app/japanese/kanji-sources'
+      preLoaderRoute: typeof AppJapaneseKanjiSourcesRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/listening/': {
+      id: '/app/listening/'
+      path: '/listening'
+      fullPath: '/app/listening/'
+      preLoaderRoute: typeof AppListeningIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/listening/$lessonId': {
+      id: '/app/listening/$lessonId'
+      path: '/listening/$lessonId'
+      fullPath: '/app/listening/$lessonId'
+      preLoaderRoute: typeof AppListeningLessonIdRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/path/': {
+      id: '/app/path/'
+      path: '/path'
+      fullPath: '/app/path/'
+      preLoaderRoute: typeof AppPathIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/path/roadmap': {
+      id: '/app/path/roadmap'
+      path: '/path/roadmap'
+      fullPath: '/app/path/roadmap'
+      preLoaderRoute: typeof AppPathRoadmapRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/path/setup': {
+      id: '/app/path/setup'
+      path: '/path/setup'
+      fullPath: '/app/path/setup'
+      preLoaderRoute: typeof AppPathSetupRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/path/study': {
+      id: '/app/path/study'
+      path: '/path/study'
+      fullPath: '/app/path/study'
+      preLoaderRoute: typeof AppPathStudyRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/shadowing/': {
+      id: '/app/shadowing/'
+      path: '/shadowing'
+      fullPath: '/app/shadowing/'
+      preLoaderRoute: typeof AppShadowingIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/shadowing/$unitId': {
+      id: '/app/shadowing/$unitId'
+      path: '/shadowing/$unitId'
+      fullPath: '/app/shadowing/$unitId'
+      preLoaderRoute: typeof AppShadowingUnitIdRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/japanese/exams/': {
+      id: '/app/japanese/exams/'
+      path: '/japanese/exams'
+      fullPath: '/app/japanese/exams/'
+      preLoaderRoute: typeof AppJapaneseExamsIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/japanese/exams/notebook': {
+      id: '/app/japanese/exams/notebook'
+      path: '/japanese/exams/notebook'
+      fullPath: '/app/japanese/exams/notebook'
+      preLoaderRoute: typeof AppJapaneseExamsNotebookRouteImport
       parentRoute: typeof AppRoute
     }
     '/app/japanese/grammar/': {
@@ -778,13 +862,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppJapaneseGrammarIndexRouteImport
       parentRoute: typeof AppRoute
     }
-    '/app/japanese/tango/mistakes': {
-      id: '/app/japanese/tango/mistakes'
-      path: '/japanese/tango/mistakes'
-      fullPath: '/app/japanese/tango/mistakes'
-      preLoaderRoute: typeof AppJapaneseTangoMistakesRouteImport
-      parentRoute: typeof AppRoute
-    }
     '/app/japanese/grammar/$grammarId': {
       id: '/app/japanese/grammar/$grammarId'
       path: '/japanese/grammar/$grammarId'
@@ -792,18 +869,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppJapaneseGrammarGrammarIdRouteImport
       parentRoute: typeof AppRoute
     }
-    '/app/japanese/tango/vocabularies/$vocabularyId': {
-      id: '/app/japanese/tango/vocabularies/$vocabularyId'
-      path: '/japanese/tango/vocabularies/$vocabularyId'
-      fullPath: '/app/japanese/tango/vocabularies/$vocabularyId'
-      preLoaderRoute: typeof AppJapaneseTangoVocabulariesVocabularyIdRouteImport
+    '/app/japanese/tango/': {
+      id: '/app/japanese/tango/'
+      path: '/japanese/tango'
+      fullPath: '/app/japanese/tango/'
+      preLoaderRoute: typeof AppJapaneseTangoIndexRouteImport
       parentRoute: typeof AppRoute
     }
-    '/app/japanese/tango/practice/$lessonId': {
-      id: '/app/japanese/tango/practice/$lessonId'
-      path: '/japanese/tango/practice/$lessonId'
-      fullPath: '/app/japanese/tango/practice/$lessonId'
-      preLoaderRoute: typeof AppJapaneseTangoPracticeLessonIdRouteImport
+    '/app/japanese/tango/mistakes': {
+      id: '/app/japanese/tango/mistakes'
+      path: '/japanese/tango/mistakes'
+      fullPath: '/app/japanese/tango/mistakes'
+      preLoaderRoute: typeof AppJapaneseTangoMistakesRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/japanese/exams/$examId/question': {
+      id: '/app/japanese/exams/$examId/question'
+      path: '/japanese/exams/$examId/question'
+      fullPath: '/app/japanese/exams/$examId/question'
+      preLoaderRoute: typeof AppJapaneseExamsExamIdQuestionRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/japanese/exams/$examId/setup': {
+      id: '/app/japanese/exams/$examId/setup'
+      path: '/japanese/exams/$examId/setup'
+      fullPath: '/app/japanese/exams/$examId/setup'
+      preLoaderRoute: typeof AppJapaneseExamsExamIdSetupRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/japanese/tango/learn/$lessonId': {
+      id: '/app/japanese/tango/learn/$lessonId'
+      path: '/japanese/tango/learn/$lessonId'
+      fullPath: '/app/japanese/tango/learn/$lessonId'
+      preLoaderRoute: typeof AppJapaneseTangoLearnLessonIdRouteImport
       parentRoute: typeof AppRoute
     }
     '/app/japanese/tango/lessons/$lessonId': {
@@ -813,11 +911,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppJapaneseTangoLessonsLessonIdRouteImport
       parentRoute: typeof AppRoute
     }
-    '/app/japanese/tango/learn/$lessonId': {
-      id: '/app/japanese/tango/learn/$lessonId'
-      path: '/japanese/tango/learn/$lessonId'
-      fullPath: '/app/japanese/tango/learn/$lessonId'
-      preLoaderRoute: typeof AppJapaneseTangoLearnLessonIdRouteImport
+    '/app/japanese/tango/practice/$lessonId': {
+      id: '/app/japanese/tango/practice/$lessonId'
+      path: '/japanese/tango/practice/$lessonId'
+      fullPath: '/app/japanese/tango/practice/$lessonId'
+      preLoaderRoute: typeof AppJapaneseTangoPracticeLessonIdRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/japanese/tango/vocabularies/$vocabularyId': {
+      id: '/app/japanese/tango/vocabularies/$vocabularyId'
+      path: '/japanese/tango/vocabularies/$vocabularyId'
+      fullPath: '/app/japanese/tango/vocabularies/$vocabularyId'
+      preLoaderRoute: typeof AppJapaneseTangoVocabulariesVocabularyIdRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/japanese/exams/$examId/attempt/$attemptId': {
+      id: '/app/japanese/exams/$examId/attempt/$attemptId'
+      path: '/japanese/exams/$examId/attempt/$attemptId'
+      fullPath: '/app/japanese/exams/$examId/attempt/$attemptId'
+      preLoaderRoute: typeof AppJapaneseExamsExamIdAttemptAttemptIdRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/japanese/exams/$examId/result/$attemptId': {
+      id: '/app/japanese/exams/$examId/result/$attemptId'
+      path: '/japanese/exams/$examId/result/$attemptId'
+      fullPath: '/app/japanese/exams/$examId/result/$attemptId'
+      preLoaderRoute: typeof AppJapaneseExamsExamIdResultAttemptIdRouteImport
       parentRoute: typeof AppRoute
     }
   }
@@ -852,14 +971,20 @@ interface AppRouteChildren {
   AppListeningIndexRoute: typeof AppListeningIndexRoute
   AppPathIndexRoute: typeof AppPathIndexRoute
   AppShadowingIndexRoute: typeof AppShadowingIndexRoute
+  AppJapaneseExamsNotebookRoute: typeof AppJapaneseExamsNotebookRoute
   AppJapaneseGrammarGrammarIdRoute: typeof AppJapaneseGrammarGrammarIdRoute
   AppJapaneseTangoMistakesRoute: typeof AppJapaneseTangoMistakesRoute
+  AppJapaneseExamsIndexRoute: typeof AppJapaneseExamsIndexRoute
   AppJapaneseGrammarIndexRoute: typeof AppJapaneseGrammarIndexRoute
   AppJapaneseTangoIndexRoute: typeof AppJapaneseTangoIndexRoute
+  AppJapaneseExamsExamIdQuestionRoute: typeof AppJapaneseExamsExamIdQuestionRoute
+  AppJapaneseExamsExamIdSetupRoute: typeof AppJapaneseExamsExamIdSetupRoute
   AppJapaneseTangoLearnLessonIdRoute: typeof AppJapaneseTangoLearnLessonIdRoute
   AppJapaneseTangoLessonsLessonIdRoute: typeof AppJapaneseTangoLessonsLessonIdRoute
   AppJapaneseTangoPracticeLessonIdRoute: typeof AppJapaneseTangoPracticeLessonIdRoute
   AppJapaneseTangoVocabulariesVocabularyIdRoute: typeof AppJapaneseTangoVocabulariesVocabularyIdRoute
+  AppJapaneseExamsExamIdAttemptAttemptIdRoute: typeof AppJapaneseExamsExamIdAttemptAttemptIdRoute
+  AppJapaneseExamsExamIdResultAttemptIdRoute: typeof AppJapaneseExamsExamIdResultAttemptIdRoute
 }
 
 const AppRouteChildren: AppRouteChildren = {
@@ -891,15 +1016,23 @@ const AppRouteChildren: AppRouteChildren = {
   AppListeningIndexRoute: AppListeningIndexRoute,
   AppPathIndexRoute: AppPathIndexRoute,
   AppShadowingIndexRoute: AppShadowingIndexRoute,
+  AppJapaneseExamsNotebookRoute: AppJapaneseExamsNotebookRoute,
   AppJapaneseGrammarGrammarIdRoute: AppJapaneseGrammarGrammarIdRoute,
   AppJapaneseTangoMistakesRoute: AppJapaneseTangoMistakesRoute,
+  AppJapaneseExamsIndexRoute: AppJapaneseExamsIndexRoute,
   AppJapaneseGrammarIndexRoute: AppJapaneseGrammarIndexRoute,
   AppJapaneseTangoIndexRoute: AppJapaneseTangoIndexRoute,
+  AppJapaneseExamsExamIdQuestionRoute: AppJapaneseExamsExamIdQuestionRoute,
+  AppJapaneseExamsExamIdSetupRoute: AppJapaneseExamsExamIdSetupRoute,
   AppJapaneseTangoLearnLessonIdRoute: AppJapaneseTangoLearnLessonIdRoute,
   AppJapaneseTangoLessonsLessonIdRoute: AppJapaneseTangoLessonsLessonIdRoute,
   AppJapaneseTangoPracticeLessonIdRoute: AppJapaneseTangoPracticeLessonIdRoute,
   AppJapaneseTangoVocabulariesVocabularyIdRoute:
     AppJapaneseTangoVocabulariesVocabularyIdRoute,
+  AppJapaneseExamsExamIdAttemptAttemptIdRoute:
+    AppJapaneseExamsExamIdAttemptAttemptIdRoute,
+  AppJapaneseExamsExamIdResultAttemptIdRoute:
+    AppJapaneseExamsExamIdResultAttemptIdRoute,
 }
 
 const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
