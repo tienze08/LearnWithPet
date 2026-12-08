@@ -9,7 +9,5 @@ backend/.env
 # Deployment output
 vocapet-desktop-friend/.vercel/
 
-# Imported exam papers (copyrighted content, local only)
-vocapet-desktop-friend/public/exams/
 # Screenshots of those papers
 vocapet-desktop-friend/design-system/vocapet/audit/exam-center/
