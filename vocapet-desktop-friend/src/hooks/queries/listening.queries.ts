@@ -1,12 +1,20 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { getListeningProgress, submitListeningAttempt } from "@/api/listening.api";
-import { loadListeningLevel } from "@/data/japanese/listening";
+import { loadListeningLevel, loadVideoLessons } from "@/data/japanese/listening";
 import type { GrammarLevel } from "@/data/japanese/grammar";
 
 export function useListeningLessonsQuery(level: GrammarLevel) {
   return useQuery({
     queryKey: ["listening", "lessons", level],
     queryFn: () => loadListeningLevel(level),
+    staleTime: Infinity,
+  });
+}
+
+export function useVideoLessonsQuery(level: GrammarLevel) {
+  return useQuery({
+    queryKey: ["listening", "videos", level],
+    queryFn: () => loadVideoLessons(level),
     staleTime: Infinity,
   });
 }

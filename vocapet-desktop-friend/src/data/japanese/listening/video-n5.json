@@ -1,0 +1,108 @@
+{
+  "level": "N5",
+  "status": "draft",
+  "lessons": [
+    {
+      "id": "n5-yt-chiikawa",
+      "topic": "Video YouTube",
+      "title": "Chiikawa – tập 1 đến 5 (bản nháp)",
+      "context": "Hội thoại đời thường trong Chiikawa. Lời thoại lấy từ phụ đề thô, chưa được nghe lại và hiệu đính.",
+      "tip": "",
+      "speakers": {
+        "A": "Nhân vật"
+      },
+      "youtubeVideoId": "8Z5hiAfhAE0",
+      "placeholder": true,
+      "lines": [
+        {
+          "id": "t59",
+          "speaker": "A",
+          "ja": "ええ、これってあれじゃん。あのなんだっけ？あれだよ。あれ？あの",
+          "vi": "Ể, cái này là cái đó còn gì. Ờ, gọi là gì ấy nhỉ? Cái đó đó. Hả? Cái…",
+          "start": 59,
+          "end": 67
+        },
+        {
+          "id": "t74",
+          "speaker": "A",
+          "ja": "これでしょ？うん。ね。絶対ね。",
+          "vi": "Cái này đúng không? Ừ. Nhỉ. Chắc chắn luôn.",
+          "start": 74,
+          "end": 86,
+          "furigana": "これでしょ？うん。ね。{絶対|ぜったい}ね。"
+        },
+        {
+          "id": "t86",
+          "speaker": "A",
+          "ja": "ふ、本物だ。いるんだね、こういうとこにも。でか。",
+          "vi": "Ồ, đồ thật này. Ở chỗ thế này cũng có cơ à. To thế.",
+          "start": 86,
+          "end": 98,
+          "furigana": "ふ、{本物|ほんもの}だ。いるんだね、こういうとこにも。でか。"
+        },
+        {
+          "id": "t98",
+          "speaker": "A",
+          "ja": "話しかけてみよっか。",
+          "vi": "Hay thử bắt chuyện xem sao.",
+          "start": 98,
+          "end": 101,
+          "furigana": "{話|はな}しかけてみよっか。"
+        },
+        {
+          "id": "t110",
+          "speaker": "A",
+          "ja": "ついてくる。ついてくる。",
+          "vi": "Nó đi theo kìa. Nó đi theo kìa.",
+          "start": 110,
+          "end": 122
+        },
+        {
+          "id": "t229",
+          "speaker": "A",
+          "ja": "ねえねえねえ。ふん。チャリメラ食べる。知ってる？チャリメラ。",
+          "vi": "Này này này. Ừm. Ăn Charimera không. Biết không? Charimera.",
+          "start": 229,
+          "end": 241,
+          "furigana": "ねえねえねえ。ふん。チャリメラ{食|た}べる。{知|し}ってる？チャリメラ。"
+        },
+        {
+          "id": "t251",
+          "speaker": "A",
+          "ja": "美味しいよね、チャリメラって。",
+          "vi": "Charimera ngon nhỉ.",
+          "start": 251,
+          "end": 254,
+          "furigana": "{美味|おい}しいよね、チャリメラって。"
+        },
+        {
+          "id": "t255",
+          "speaker": "A",
+          "ja": "最高。この前のさ、んうん。ラーメン食べたじゃん。チュルチュルの。",
+          "vi": "Tuyệt nhất. Hôm trước ấy, ừ, mình ăn mì ramen còn gì. Loại sì sụp ấy.",
+          "start": 255,
+          "end": 268,
+          "furigana": "{最高|さいこう}。この{前|まえ}のさ、んうん。ラーメン{食|た}べたじゃん。チュルチュルの。"
+        },
+        {
+          "id": "t268",
+          "speaker": "A",
+          "ja": "うん。あれさんチャリメラじゃなくてチャルメラなんだって。うん。え。",
+          "vi": "Cái đó không phải Charimera mà là Charumera đấy. Ừ. Hả.",
+          "start": 268,
+          "end": 281
+        },
+        {
+          "id": "t281",
+          "speaker": "A",
+          "ja": "それやる。じゃあ改めて",
+          "vi": "Làm cái đó đi. Vậy thì, một lần nữa…",
+          "start": 281,
+          "end": 283,
+          "furigana": "それやる。じゃあ{改|あらた}めて"
+        }
+      ],
+      "exercises": []
+    }
+  ]
+}

@@ -24,6 +24,9 @@ public interface VocabularyRepository extends JpaRepository<Vocabulary, Long> {
     @Query("SELECT v FROM Vocabulary v WHERE v.deck.user.id = :userId")
     List<Vocabulary> findByDeckUserId(@Param("userId") Long userId);
 
+    @Query("SELECT v FROM Vocabulary v JOIN FETCH v.deck d WHERE d.user.id = :userId")
+    List<Vocabulary> findAllWithDeckByUserId(@Param("userId") Long userId);
+
     @Query(value = """
             SELECT *
             FROM vocabularies

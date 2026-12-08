@@ -8,6 +8,7 @@ import { GRAMMAR_LEVELS, loadAllGrammar, type GrammarLevel } from "@/data/japane
 import {
   useListeningLessonsQuery,
   useListeningProgressQuery,
+  useVideoLessonsQuery,
 } from "@/hooks/queries/listening.queries";
 import { useTangoLevelWordsQuery } from "@/hooks/queries/tango.queries";
 import { questionCount, recommend } from "@/lib/listening/session";
@@ -26,6 +27,7 @@ function ListeningHome() {
   const navigate = Route.useNavigate();
   const lessons = useListeningLessonsQuery(level);
   const progress = useListeningProgressQuery();
+  const videos = useVideoLessonsQuery(level);
   const grammar =
     useQuery({ queryKey: ["grammar", "all"], queryFn: loadAllGrammar, staleTime: Infinity }).data ??
     [];
@@ -81,6 +83,35 @@ function ListeningHome() {
               {next.review ? "Ôn câu sai" : "Nghe ngay"}
             </Link>
           </Button>
+        </section>
+      )}
+
+      {!!videos.data?.length && (
+        <section aria-label="Bài nghe với video" className="space-y-2">
+          <h2 className="font-bold">Bài nghe với video</h2>
+          <ul className="space-y-2">
+            {videos.data.map((v) => {
+              const right = records.find((r) => r.lessonId === v.id)?.correct ?? [];
+              const count = (mode: string) =>
+                right.filter((id) => id.startsWith(`${v.id}/${mode}.`)).length;
+              return (
+                <li key={v.id} className="ref-card flex flex-wrap items-center gap-3 p-4">
+                  <div className="min-w-0 flex-1">
+                    <p className="font-semibold">{v.title}</p>
+                    <p className="text-sm text-muted-foreground">
+                      {v.lines.length} câu thoại · chép chính tả đúng {count("dictation")} · điền từ
+                      đúng {count("fill")}
+                    </p>
+                  </div>
+                  <Button asChild className="h-11 rounded-full">
+                    <Link to="/app/listening/$lessonId" params={{ lessonId: v.id }}>
+                      Mở bài
+                    </Link>
+                  </Button>
+                </li>
+              );
+            })}
+          </ul>
         </section>
       )}
 

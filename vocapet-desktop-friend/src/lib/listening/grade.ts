@@ -1,6 +1,7 @@
 // Answer checking for the typed exercises. Pure, so it also runs in Node checks.
 import { parseFurigana, readingOf } from "@/lib/japanese/grammar/furigana";
 import { normalizeJa } from "@/lib/japanese/practice";
+import { romajiToHiragana, spellLongVowels } from "@/lib/japanese/romaji";
 import type { Blank, Line } from "./types";
 
 type Spoken = Pick<Line, "japanese" | "furigana">;
@@ -15,12 +16,8 @@ export function toKana(text: string, line: Spoken): string {
 
 const comparable = (text: string, line: Spoken) => normalizeJa(toKana(text, line));
 
-export function gradeBlank(line: Spoken, blank: Blank, answer: string): boolean {
-  const given = comparable(answer, line);
-  return (
-    !!given && [blank.text, ...(blank.accept ?? [])].some((a) => comparable(a, line) === given)
-  );
-}
+const hiragana = (text: string) =>
+  text.replace(/[\u30a1-\u30f6]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60));
 
 export type PartStatus = "ok" | "missing" | "particle" | "spelling" | "wrong";
 export interface DictationPart {
@@ -53,6 +50,53 @@ const PARTICLES = new Set([
   "まで",
   "より",
 ]);
+
+/** Particles are written one way and said another; romaji follows the sound. */
+const SAID: Record<string, string> = { は: "わ", へ: "え", を: "お" };
+
+/**
+ * How to compare one typed answer. Latin letters in a Japanese sentence mean romaji: it cannot tell the two kana
+ * scripts apart, so they and the long vowel mark are folded.
+ */
+function reader(line: Spoken, answer: string, foldKana: boolean) {
+  const latin = /[a-z]/i;
+  const romaji =
+    latin.test(answer.normalize("NFKC")) && !latin.test(line.japanese.normalize("NFKC"));
+  const fold = romaji
+    ? (t: string) => spellLongVowels(hiragana(t))
+    : foldKana
+      ? hiragana
+      : (t: string) => t;
+  const typed = romaji ? romajiToHiragana(answer.normalize("NFKC")) : answer;
+  return { romaji, fold, given: fold(comparable(typed, line)) };
+}
+
+export function gradeBlank(line: Spoken, blank: Blank, answer: string): boolean {
+  const { romaji, fold, given } = reader(line, answer, false);
+  const accepted = [blank.text, ...(blank.accept ?? [])];
+  if (romaji && SAID[blank.text]) accepted.push(SAID[blank.text]);
+  return !!given && accepted.some((a) => fold(comparable(a, line)) === given);
+}
+
+/** How many words from the start of the sentence are already typed right, for showing them while typing. */
+export function typedWords(
+  line: Spoken,
+  words: { text: string; kana: string }[],
+  answer: string,
+  foldKana = false,
+) {
+  const { romaji, fold, given } = reader(line, answer, foldKana);
+  let at = 0;
+  let count = 0;
+  for (const w of words) {
+    const said = [w.kana, ...(romaji && SAID[w.text] ? [SAID[w.text]] : [])];
+    const hit = said.map((k) => fold(normalizeJa(k))).find((k) => k && given.startsWith(k, at));
+    if (!hit) break;
+    at += hit.length;
+    count++;
+  }
+  return count;
+}
 
 /** Words of the sentence: furigana groups stay whole, the rest is split by the platform's Japanese segmenter. */
 function wordsOf(line: Spoken): { text: string; kana: string }[] {
@@ -100,11 +144,18 @@ export function gradeDictation(
   line: Spoken,
   answer: string,
   accept: string[] = [],
+  /** Tolerant mode: katakana and hiragana count as the same sound. */
+  foldKana = false,
 ): DictationResult {
-  const given = comparable(answer, line);
+  const { romaji, fold, given } = reader(line, answer, foldKana);
   const full = line.furigana ? readingOf(line.furigana) : line.japanese;
-  const accepted = [line.japanese, full, ...accept].map((a) => comparable(a, line));
-  const words = wordsOf(line).map((w) => ({ ...w, kana: normalizeJa(w.kana) }));
+  const accepted = [line.japanese, full, ...accept].map((a) => fold(comparable(a, line)));
+  const cut = wordsOf(line);
+  const words = cut.map((w) => ({
+    ...w,
+    kana: fold(normalizeJa((romaji && SAID[w.text]) || w.kana)),
+  }));
+  if (romaji) accepted.push(words.map((w) => w.kana).join(""));
   if (given && accepted.includes(given))
     return { correct: true, parts: words.map((w) => ({ text: w.text, status: "ok" })), extra: "" };
 
@@ -134,6 +185,22 @@ export function gradeDictation(
       .map((s) => s.ch)
       .join(""),
   };
+}
+
+/** Share of the sentence's sounds typed right, 0..1. Closeness only: it never makes an answer correct. */
+export function accuracyOf(line: Spoken, answer: string, foldKana = false) {
+  const { romaji, fold, given } = reader(line, answer, foldKana);
+  const spoken = romaji
+    ? wordsOf(line)
+        .map((w) => SAID[w.text] ?? w.kana)
+        .join("")
+    : line.furigana
+      ? readingOf(line.furigana)
+      : line.japanese;
+  const expected = fold(normalizeJa(spoken));
+  const { marks, surplus } = align(expected, given);
+  const wrong = marks.filter((m) => m !== "same").length + surplus.length;
+  return Math.max(0, 1 - wrong / expected.length);
 }
 
 /** Easy dictation help: the first character of each word, the rest hidden. */

@@ -13,6 +13,10 @@ export interface SourceLine {
   vi?: string;
   /** Grammar ids, for lines written here; bank sentences bring their own. */
   grammar?: string[];
+  /** Video lessons only: stable id (progress is keyed by it) and the line's [start, end] seconds in the video. */
+  id?: string;
+  start?: number;
+  end?: number;
 }
 
 interface Linked {
@@ -96,10 +100,23 @@ export interface Line {
   kanji: string[];
   /** Bank id when the line comes from the Sentence Bank. */
   sentenceId: string | null;
+  id?: string;
+  start?: number;
+  end?: number;
 }
 
 export interface Lesson extends Omit<SourceLesson, "lines"> {
   level: GrammarLevel;
   draft: boolean;
   lines: Line[];
+}
+
+export type VideoLine = Line & { id: string; start: number; end: number };
+
+/** A lesson played from YouTube. Every mode reads `lines`; `blanks` only says what fill-in hides. */
+export interface VideoLesson extends Omit<Lesson, "lines"> {
+  youtubeVideoId: string;
+  /** Test content, shown in development builds only. */
+  placeholder?: boolean;
+  lines: VideoLine[];
 }

@@ -34,6 +34,9 @@ public class VocabularyResponse {
 
     private String romaji;
 
+    /** Sino-Vietnamese reading when known. */
+    private String hanViet;
+
     private Long lessonId;
 
     private Integer lessonNumber;

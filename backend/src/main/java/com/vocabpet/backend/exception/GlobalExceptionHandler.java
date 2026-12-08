@@ -56,12 +56,16 @@ public class GlobalExceptionHandler {
 
         @ExceptionHandler(GeminiQuotaExceededException.class)
         public ResponseEntity<ErrorResponse> handleGeminiQuota(GeminiQuotaExceededException ex) {
-                return ResponseEntity.status(HttpStatus.TOO_MANY_REQUESTS)
-                                .header(HttpHeaders.RETRY_AFTER, String.valueOf(ex.getRetryAfterSeconds()))
-                                .body(ErrorResponse.builder()
-                                                .status(HttpStatus.TOO_MANY_REQUESTS.value())
-                                                .message(ex.getMessage() + " Try again in about " + ex.getRetryAfterSeconds() + " seconds.")
-                                                .timestamp(LocalDateTime.now())
-                                                .build());
+                ResponseEntity.BodyBuilder response = ResponseEntity.status(HttpStatus.TOO_MANY_REQUESTS);
+                if (ex.getRetryAfterSeconds() != null) {
+                        response.header(HttpHeaders.RETRY_AFTER, String.valueOf(ex.getRetryAfterSeconds()));
+                }
+                return response.body(ErrorResponse.builder()
+                                .status(HttpStatus.TOO_MANY_REQUESTS.value())
+                                .message(ex.getMessage())
+                                .kind(ex.getKind().name())
+                                .retryAfterSeconds(ex.getRetryAfterSeconds())
+                                .timestamp(LocalDateTime.now())
+                                .build());
         }
 }

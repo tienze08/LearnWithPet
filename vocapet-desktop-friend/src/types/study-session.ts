@@ -18,6 +18,7 @@ export type StudyCardResponse = {
   partOfSpeech: string;
   // Set only for cards linked to a Tango word; null for English cards.
   kana?: string | null;
+  hanViet?: string | null;
   romaji?: string | null;
   lessonId?: number | null;
   lessonNumber?: number | null;

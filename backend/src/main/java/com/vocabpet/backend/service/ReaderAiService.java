@@ -80,16 +80,29 @@ public class ReaderAiService {
 
     /** Package access: TranslationAiService sends its own prompt through the same client. */
     String requestGemini(String prompt) throws Exception {
-        var payload = new GeminiGenerateContentRequest(
+        return post(new GeminiGenerateContentRequest(
                 List.of(new GeminiGenerateContentRequest.Content(List.of(new GeminiGenerateContentRequest.Part(prompt)))),
-                new GeminiGenerateContentRequest.GenerationConfig("application/json", 1));
+                new GeminiGenerateContentRequest.GenerationConfig("application/json", 1)));
+    }
+
+    /** Same as {@link #requestGemini} with one image (base64) next to the prompt; temperature 0, for reading text. */
+    String requestGeminiWithImage(String prompt, String mimeType, String base64) throws Exception {
+        return post(new GeminiGenerateContentRequest(
+                List.of(new GeminiGenerateContentRequest.Content(List.of(
+                        new GeminiGenerateContentRequest.Part(prompt),
+                        new GeminiGenerateContentRequest.Part(null,
+                                new GeminiGenerateContentRequest.InlineData(mimeType, base64))))),
+                new GeminiGenerateContentRequest.GenerationConfig("application/json", 0)));
+    }
+
+    private String post(GeminiGenerateContentRequest payload) throws Exception {
         HttpRequest request = HttpRequest.newBuilder(URI.create("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent"))
                 .header("Content-Type", "application/json").header("x-goog-api-key", geminiApiKey)
                 .timeout(java.time.Duration.ofSeconds(45))
                 .POST(HttpRequest.BodyPublishers.ofString(objectMapper.writeValueAsString(payload))).build();
         HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
         if (response.statusCode() == 429) {
-            throw new GeminiQuotaExceededException(extractRetryAfterSeconds(response.body()));
+            throw GeminiQuotaExceededException.fromResponse(response.body());
         }
         if (response.statusCode() < 200 || response.statusCode() >= 300) {
             throw new IllegalStateException("Gemini request failed (" + response.statusCode() + ")");
@@ -102,11 +115,5 @@ public class ReaderAiService {
     }
 
     private record SuggestionsPayload(List<VocabularySuggestionResponse> suggestions) {
-    }
-
-    private int extractRetryAfterSeconds(String responseBody) {
-        var matcher = java.util.regex.Pattern.compile("retry in\\s+([0-9]+)", java.util.regex.Pattern.CASE_INSENSITIVE)
-                .matcher(responseBody);
-        return matcher.find() ? Math.max(1, Integer.parseInt(matcher.group(1))) : 60;
     }
 }

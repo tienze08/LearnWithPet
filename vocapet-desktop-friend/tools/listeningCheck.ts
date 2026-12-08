@@ -9,10 +9,17 @@ import {
   type OutputEvents,
   type Segment,
 } from "../src/lib/audio/engine";
-import { parseFurigana } from "../src/lib/japanese/grammar/furigana";
+import { parseFurigana, readingOf } from "../src/lib/japanese/grammar/furigana";
+import { romajiToHiragana } from "../src/lib/japanese/romaji";
 import { buildSentences } from "../src/lib/japanese/sentences";
 import { resolveLessons, segmentsFor } from "../src/lib/listening/content";
-import { gradeBlank, gradeDictation, skeleton } from "../src/lib/listening/grade";
+import {
+  accuracyOf,
+  gradeBlank,
+  gradeDictation,
+  skeleton,
+  typedWords,
+} from "../src/lib/listening/grade";
 import {
   exercisesFor,
   linesOf,
@@ -21,7 +28,8 @@ import {
   summarize,
   toAnswers,
 } from "../src/lib/listening/session";
-import type { AudioManifest, ListeningFile } from "../src/lib/listening/types";
+import type { AudioManifest, ListeningFile, VideoLesson } from "../src/lib/listening/types";
+import { hiddenTokens, lineAt, tokensOf } from "../src/lib/listening/video";
 
 const read = <T>(f: string) => JSON.parse(readFileSync(new URL(f, import.meta.url), "utf8")) as T;
 const src = read<SourceGrammar[]>("../src/data/japanese/grammar/source/n5.json");
@@ -187,6 +195,14 @@ assert.deepEqual(summarize(answers), {
   weakWords: ["駅"],
   weakGrammar: ["made"],
 });
+const typed = toAnswers(
+  station,
+  station.exercises[2],
+  [{ correct: false, submittedText: "えき", accuracy: 0.2 }],
+  "HARD",
+  0,
+)[0];
+assert.deepEqual([typed.submittedText, typed.accuracy], ["えき", 0.2]);
 // A single-sentence exercise reports its own grammar, else the sentence's.
 const grammarFor = (i: number) =>
   toAnswers(station, station.exercises[i], [{ correct: false }], "EASY", 0)[0].grammar;
@@ -275,6 +291,99 @@ assert.deepEqual(
   [false, true, false, false, false],
 );
 assert.ok(segmentsFor(station, withFiles, true).every((s) => !s.src && s.duration > 0));
+
+// ---------- video lessons ----------
+const videos = resolveLessons(
+  read<ListeningFile>("../src/data/japanese/listening/video-n5.json"),
+  buildSentences(grammar),
+) as VideoLesson[];
+for (const v of videos) {
+  assert.match(v.id, /^n5-[a-z0-9-]+$/);
+  assert.match(v.youtubeVideoId, /^[\w-]{11}$/);
+  unique(
+    v.lines.map((l) => l.id),
+    `${v.id} line id`,
+  );
+  let end = 0;
+  for (const l of v.lines) {
+    assert.match(l.id, /^[a-z0-9-]+$/);
+    assert.ok(l.start >= end && l.end > l.start, `${v.id}/${l.id}: bad timestamps`);
+    end = l.end;
+    assert.ok(v.speakers[l.speaker] && l.meaningVi);
+    const ruby = parseFurigana(l.furigana ?? l.japanese);
+    assert.equal(ruby.map((s) => s.t).join(""), l.japanese, `${v.id}/${l.id}: furigana`);
+    assert.ok(
+      ruby.every((s) => s.r || !/\p{Script=Han}/u.test(s.t)),
+      `${v.id}/${l.id}: kanji without a reading`,
+    );
+    const tokens = tokensOf(l);
+    assert.equal(tokens.map((t) => t.text).join(""), l.japanese);
+    assert.equal(tokens.map((t) => t.kana).join(""), readingOf(l.furigana ?? l.japanese));
+  }
+  assert.equal(lineAt(v.lines, v.lines[0].start), 0);
+  assert.equal(lineAt(v.lines, v.lines[0].end), -1);
+}
+const ride = tokensOf({
+  japanese: "電車に乗るのって意外と難しいなぁ。",
+  furigana: "{電車|でんしゃ}に{乗|の}るのって{意外|いがい}と{難|むずか}しいなぁ。",
+});
+const words = ride.filter((t) => t.word).length;
+const [easy, medium, hard] = (["EASY", "MEDIUM", "HARD"] as const).map((d) =>
+  hiddenTokens(ride, d),
+);
+assert.ok(easy.size < medium.size && medium.size < hard.size);
+assert.equal(hard.size, words, "hard hides every word and no punctuation");
+assert.ok(
+  [...easy].every((i) => medium.has(i)),
+  "medium only adds to easy",
+);
+assert.equal(ride.at(-1)?.word, false);
+const cafe = { japanese: "コーヒーです。", furigana: null };
+assert.ok(!gradeDictation(cafe, "こーひーです").correct, "strict keeps the two scripts apart");
+assert.ok(gradeDictation(cafe, "こーひーです", [], true).correct, "tolerant folds katakana");
+assert.ok(!gradeDictation(cafe, "こーひーでした", [], true).correct, "similar is not correct");
+assert.equal(accuracyOf(cafe, "コーヒーです"), 1);
+assert.ok(accuracyOf(cafe, "コーヒーでし") < 1);
+assert.equal(accuracyOf(cafe, ""), 0);
+
+// ---------- romaji ----------
+for (const [typed, kana] of [
+  ["kore", "これ"],
+  ["KONO", "この"],
+  ["kitte", "きって"],
+  ["matcha", "まっちゃ"],
+  ["konnichiwa", "こんにちわ"],
+  ["honn", "ほん"],
+  ["hon'ya", "ほんや"],
+  ["shinbun", "しんぶん"],
+  ["si ti tu", "し ち つ"],
+])
+  assert.equal(romajiToHiragana(typed), kana, typed);
+const word = (japanese: string, answer: string) =>
+  gradeBlank({ japanese, furigana: null }, { text: japanese, kind: "word" }, answer);
+assert.ok(word("これ", "kore"));
+assert.ok(word("この", "Kono"));
+assert.ok(!word("これ", "kono"));
+assert.ok(word("コーヒー", "koohii") && word("コーヒー", "ko-hi-"));
+assert.ok(word("は", "wa") && word("は", "ha") && word("を", "o"));
+assert.ok(!word("わ", "ha"));
+assert.ok(gradeBlank(front, { text: "前", kind: "word" }, "mae"));
+assert.ok(gradeDictation(meet, "eki no mae de aimashou").correct);
+const where = { japanese: "駅はどこですか。", furigana: "{駅|えき}はどこですか。" };
+assert.ok(gradeDictation(where, "eki wa doko desu ka").correct);
+assert.ok(!gradeDictation(where, "eki wa koko desu ka").correct);
+assert.equal(accuracyOf(where, "eki wa doko desu ka"), 1);
+const whereWords = tokensOf(where).filter((t) => t.word);
+for (const [typing, shown] of [
+  ["", 0],
+  ["ek", 0],
+  ["eki", 1],
+  ["eki wa", 2],
+  ["えきはど", 2],
+  ["駅はどこ", 3],
+  ["eki wa koko", 2],
+] as const)
+  assert.equal(typedWords(where, whereWords, typing), shown, typing);
 
 console.log(
   `listening ok: ${lessons.length} lessons, ${lessons.reduce((n, l) => n + questionCount(l), 0)} questions`,

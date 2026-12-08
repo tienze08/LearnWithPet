@@ -5,7 +5,8 @@ export interface ListeningAttemptRequest {
   clientAttemptId: string;
   lessonId: string;
   level: string;
-  mode: "FULL" | "REVIEW";
+  /** SEGMENT = one video-lesson line, saved as soon as it is checked. */
+  mode: "FULL" | "REVIEW" | "SEGMENT";
   durationSeconds: number;
   answers: Answer[];
 }
@@ -20,6 +21,8 @@ export interface ListeningLessonProgress {
   durationSeconds: number;
   lastCompletedAt: string;
   mistakes: string[];
+  /** Question ids whose latest answer was right. */
+  correct: string[];
 }
 
 export interface ListeningWeakRef {
