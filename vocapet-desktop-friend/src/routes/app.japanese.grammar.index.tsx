@@ -48,7 +48,7 @@ function GrammarPage() {
         status={status}
         onChange={(p) =>
           navigate({
-            search: (prev) => ({
+            search: (prev: Search) => ({
               level: p.level ?? prev.level,
               group: p.group === undefined ? prev.group : p.group === "ALL" ? undefined : p.group,
               q: p.q === undefined ? prev.q : p.q || undefined,

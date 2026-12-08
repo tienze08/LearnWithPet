@@ -66,7 +66,7 @@ function Choice<T extends string>({
 function PracticeCenter() {
   const search = Route.useSearch();
   const navigate = Route.useNavigate();
-  const mode = search.mode ?? "mixed";
+  const mode: Mode = search.mode ?? "mixed";
   const [scope, setScope] = useState<Scope>("learned");
   const [direction, setDirection] = useState<Direction | "both">("both");
   const [custom, setCustom] = useState<string[]>([]);
